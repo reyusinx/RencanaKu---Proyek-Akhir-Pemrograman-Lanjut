@@ -1,0 +1,20 @@
+# Hasil kompilasi Java
+out/
+*.class
+bin/
+
+# Fakta yang dihasilkan otomatis oleh Planner (menu 6)
+prolog/fakta.pl
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log
+*.log
