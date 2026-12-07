@@ -141,8 +141,16 @@ public class Planner {
         Files.writeString(tujuan, buatFakta());
     }
 
-    /** Data contoh = data yang dipakai di LKM M12 (4 tugas), supaya reviewer M14 bisa langsung mencoba. */
+        /** Data contoh = data yang dipakai di LKM M12 (4 tugas), supaya reviewer M14 bisa langsung mencoba.
+     *  Tolak jika sudah ada data, agar tidak muncul error "ID duplikat" yang membingungkan. */
     public void muatDataContoh() throws DataTidakValidException, BentrokJadwalException {
+        if (!tugas.isEmpty() || !aktivitas.isEmpty() || !logEnergi.isEmpty()) {
+            throw new DataTidakValidException(
+                "Data sudah ada (" + tugas.size() + " tugas, "
+                + aktivitas.size() + " aktivitas, "
+                + logEnergi.size() + " catatan energi). "
+                + "Restart aplikasi jika ingin memuat ulang data contoh.");
+        }
         tambahTask("T001", "Laporan", 2, 1, List.of(), Energi.SEDANG);
         tambahTask("T002", "Slide", 1, 2, List.of("T001"), Energi.TINGGI);
         tambahTask("T003", "Presentasi", 1, 4, List.of("T002"), Energi.SEDANG);
